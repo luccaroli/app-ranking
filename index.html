@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meliuz App Review Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wordcloud2.js/1.2.2/wordcloud2.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Placeholder for Meliuz Logo or simple text -->
+                    <text x="0" y="30" fill="white" font-family="Inter, sans-serif" font-weight="bold" font-size="24">Méliuz</text>
+                </svg>
+                <span>App Review Analyzer</span>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="ios">iOS</button>
+                <button class="filter-btn" data-filter="android">Android</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>O que os usuários estão dizendo?</h1>
+            <p>Análise de palavras mais frequentes nas avaliações do aplicativo.</p>
+        </section>
+
+        <section class="visualization">
+            <div id="word-cloud-container">
+                <canvas id="word-cloud-canvas"></canvas>
+            </div>
+            <div id="loading" class="loading">Carregando dados...</div>
+        </section>
+
+        <section class="complaints-list">
+            <h2>Principais Reclamações</h2>
+            <div class="table-container">
+                <table id="complaints-table">
+                    <thead>
+                        <tr>
+                            <th>Termo / Frase</th>
+                            <th>Frequência</th>
+                            <th>Plataforma</th>
+                            <th>Exemplos de Versão</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaints-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total de Avaliações</h3>
+                <p id="total-reviews">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Sentimento Médio</h3>
+                <p id="average-sentiment">-</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Desenvolvido para análise de qualidade do App Méliuz.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
